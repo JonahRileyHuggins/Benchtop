@@ -90,7 +90,7 @@ class Experiment:
         self.load_index = load_index
         self.name = os.path.splitext(os.path.basename(self.petab_yaml))[0]
         self.cell_count = self.loader.problems[0].cell_count
-        self.default_simulator = "tellurium"
+        self.default_simulator = "bngsim"
 
     def run(self,
             simulator: str | AbstractSimulator = None,
@@ -284,8 +284,11 @@ class Experiment:
 
         with open(results_path, "wb") as f:
             pkl.dump(job_results, f)
-
-        self.record.cache.delete_cache()
+        
+        if args is not None and hasattr(args, "leave_cache") and args.leave_cache: 
+            pass
+        else:
+            self.record.cache.delete_cache()
 
     def calculate_observables(self, *args) -> None:
         """Calculate observables and compare to experimental data for all problems."""

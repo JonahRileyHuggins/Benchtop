@@ -106,5 +106,10 @@ def parse_args():
         action="store_true",
         help="Overwrite an existing cache directory without erroring. Unused when --load_index is set.",
     )
+    exp_group.add_argument(
+        "--leave_cache",
+        action="store_true", 
+        help="Skips removal of the cache directory following observable calculations",
+    )
 
     return parser.parse_args()
